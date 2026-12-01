@@ -59,4 +59,12 @@ def random_shift(x, max_px=2):
     if max_px <= 0:
         return x
     # TODO-3 (random_shift): write your code here (see README).
-    raise NotImplementedError("TODO-3 (random_shift)")
+    bg = (0 - MEAN) / STD
+    B, C, H, W = x.shape
+    padded = F.pad(x, (max_px, max_px, max_px, max_px), value=bg)
+    out = torch.empty_like(x)
+    ys = torch.randint(0, 2*max_px + 1, (B,))
+    xs = torch.randint(0, 2*max_px + 1, (B,))
+    for i in range(B):
+        out[i] = padded[i, :, ys[i]:ys[i] + H, xs[i]:xs[i] + W]
+    return out
